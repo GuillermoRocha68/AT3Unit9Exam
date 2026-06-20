@@ -1,0 +1,1057 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mr. Rocha’s English Class: Grade 8 Unit 4 Exam</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'sans-serif'] },
+                    colors: {
+                        neonBlue: '#00f3ff',
+                        darkBg: '#0f172a',
+                        darkPanel: '#1e293b'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { font-family: 'Inter', sans-serif; transition: background-color 0.3s, color 0.3s; }
+        
+        /* Futuristic UI Elements */
+        .neon-outline {
+            border: 2px solid #00f3ff;
+            box-shadow: 0 0 5px rgba(0, 243, 255, 0.3);
+            border-radius: 0.5rem;
+            transition: all 0.3s ease;
+        }
+        .neon-outline:focus, .neon-outline:hover:not(:disabled) {
+            box-shadow: 0 0 12px rgba(0, 243, 255, 0.8);
+            outline: none;
+        }
+        
+        .btn-neon {
+            background: transparent;
+            border: 2px solid #00f3ff;
+            color: #008b99;
+            text-transform: uppercase;
+            font-weight: bold;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+        }
+        .dark .btn-neon { color: #00f3ff; }
+        .btn-neon:hover:not(:disabled) {
+            background: #00f3ff;
+            color: #000;
+            box-shadow: 0 0 15px #00f3ff;
+        }
+        .btn-neon:disabled { opacity: 0.5; cursor: not-allowed; border-color: #gray-400; color: gray; box-shadow: none;}
+
+        /* Custom Checkboxes and Radios */
+        input[type="checkbox"], input[type="radio"] {
+            appearance: none;
+            width: 1.5rem; height: 1.5rem;
+            border: 2px solid #00f3ff;
+            border-radius: 0.25rem;
+            background-color: transparent;
+            display: inline-block;
+            position: relative;
+            cursor: pointer;
+            vertical-align: middle;
+        }
+        input[type="radio"] { border-radius: 50%; }
+        input[type="checkbox"]:checked { background-color: #00f3ff; }
+        input[type="checkbox"]:checked::after {
+            content: '✓'; color: black; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); font-weight: bold;
+        }
+        input[type="radio"]:checked { background-color: #00f3ff; box-shadow: inset 0 0 0 4px white; }
+        .dark input[type="radio"]:checked { box-shadow: inset 0 0 0 4px #1e293b; }
+
+        /* Form Inputs */
+        input[type="text"], input[type="date"], select, textarea {
+            background-color: rgba(255, 255, 255, 0.8);
+            color: #333;
+        }
+        .dark input[type="text"], .dark input[type="date"], .dark select, .dark textarea {
+            background-color: rgba(30, 41, 59, 0.8);
+            color: #e2e8f0;
+        }
+        
+        /* Calendar Icon specifically for date input */
+        input[type="date"]::-webkit-calendar-picker-indicator {
+            cursor: pointer;
+            filter: invert(0.5) sepia(1) saturate(5) hue-rotate(175deg); /* Make it bluish */
+            transform: scale(1.5);
+            opacity: 1;
+        }
+
+        .activity-section { display: none; animation: fadeIn 0.5s ease-in-out; }
+        .activity-section.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        .feedback-text { font-size: 0.875rem; margin-top: 0.25rem; font-weight: 600; }
+        .correct-ans { border-color: #22c55e !important; box-shadow: 0 0 8px #22c55e !important; }
+        .wrong-ans { border-color: #ef4444 !important; box-shadow: 0 0 8px #ef4444 !important; }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 10px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; }
+        .dark ::-webkit-scrollbar-track { background: #1e293b; }
+        ::-webkit-scrollbar-thumb { background: #00f3ff; border-radius: 5px; }
+        ::-webkit-scrollbar-thumb:hover { background: #00b8c2; }
+
+        /* Translator Popup */
+        #translator-popup {
+            display: none; position: absolute; z-index: 50; background: white; border: 2px solid #00f3ff;
+            padding: 10px; border-radius: 8px; box-shadow: 0 4px 15px rgba(0,0,0,0.2); max-width: 200px;
+        }
+        .dark #translator-popup { background: #1e293b; color: white; }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-900 dark:bg-darkBg dark:text-gray-100 min-h-screen flex flex-col relative">
+
+    <div id="translator-popup" class="text-sm"><span id="trans-word" class="font-bold text-blue-500"></span><br><span id="trans-meaning"></span></div>
+
+    <!-- Header -->
+    <header class="bg-white dark:bg-darkPanel shadow-md p-4 sticky top-0 z-40 border-b border-gray-200 dark:border-gray-700">
+        <div class="max-w-5xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
+            <h1 class="text-2xl md:text-3xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-cyan-400 dark:from-cyan-400 dark:to-blue-500 text-center md:text-left">
+                Mr. Rocha’s English Class<br><span class="text-lg md:text-xl font-medium text-gray-600 dark:text-gray-300">Grade 8 Unit 4 Exam</span>
+            </h1>
+            
+            <div class="flex items-center gap-4 w-full md:w-auto flex-wrap justify-center">
+                <div class="flex flex-col gap-2">
+                    <input type="text" id="studentName" placeholder="Type your Name" class="neon-outline p-2 w-48 text-sm focus:outline-none" required>
+                    <div class="relative">
+                        <input type="date" id="studentDate" class="neon-outline p-2 w-48 text-sm focus:outline-none uppercase" required>
+                    </div>
+                </div>
+                <button id="themeToggle" class="p-3 rounded-full bg-gray-200 dark:bg-gray-700 hover:bg-gray-300 dark:hover:bg-gray-600 transition" title="Toggle Dark Mode">
+                    <svg id="moonIcon" class="w-6 h-6 hidden dark:block text-yellow-300" fill="currentColor" viewBox="0 0 20 20"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg>
+                    <svg id="sunIcon" class="w-6 h-6 block dark:hidden text-orange-500" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4.22 2.366a1 1 0 011.415 0l.707.707a1 1 0 01-1.414 1.415l-.707-.707a1 1 0 010-1.415zM16 10a1 1 0 011 1h1a1 1 0 110-2h-1a1 1 0 01-1 1zm-4.22 5.634a1 1 0 010 1.415l-.707.707a1 1 0 01-1.414-1.415l.707-.707a1 1 0 011.415 0zM10 16a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zm-5.634-4.22a1 1 0 010-1.415l.707-.707a1 1 0 011.414 1.415l-.707.707a1 1 0 01-1.415 0zM2 10a1 1 0 011-1h1a1 1 0 110 2H3a1 1 0 01-1-1zm2.366-5.634a1 1 0 011.415 0l.707.707a1 1 0 01-1.414 1.415l-.707-.707a1 1 0 010-1.415zM10 4a6 6 0 100 12 6 6 0 000-12z" clip-rule="evenodd"></path></svg>
+                </button>
+            </div>
+        </div>
+        <!-- Progress Bar -->
+        <div class="max-w-5xl mx-auto mt-4 bg-gray-200 dark:bg-gray-700 rounded-full h-3 overflow-hidden">
+            <div id="progressBar" class="bg-gradient-to-r from-cyan-400 to-blue-600 h-3 rounded-full transition-all duration-500 w-0"></div>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="flex-grow max-w-4xl mx-auto w-full p-4 md:p-8 relative">
+        
+        <section id="act1" class="activity-section active bg-white dark:bg-darkPanel p-6 md:p-8 rounded-xl shadow-lg border border-gray-100 dark:border-gray-800">
+            <h2 class="text-2xl font-bold mb-4 text-cyan-600 dark:text-cyan-400">Activity 1: Listening Part 1</h2>
+            <p class="mb-4 text-lg">Listen and check <span class="font-bold">[✓]</span> the things that the presenter talks about.</p>
+            
+            <div class="bg-gray-100 dark:bg-gray-800 p-4 rounded-lg mb-6 flex justify-center neon-outline">
+                <audio controls class="w-full max-w-md rounded">
+                    <source src="audio1.mp3" type="audio/mpeg">
+                    Your browser does not support the audio element.
+                </audio>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4" id="act1-container">
+                <!-- Checkboxes populated by JS to keep HTML cleaner, but writing directly per prompt instructions -->
+                <label class="flex items-center gap-3 p-2 hover:bg-gray-50 dark:hover:bg-gray-800 rounded transition"><input type="checkbox" name="a1" value="1"> <span>1. something that happened a long time ago</span></label>
+                <label class="flex items-center gap-3 p-2 hover:bg-gray-50 dark:hover:bg-gray-800 rounded transition"><input type="checkbox" name="a1" value="2"> <span>2. the date it occurred</span></label>
+                <label class="flex items-center gap-3 p-2 hover:bg-gray-50 dark:hover:bg-gray-800 rounded transition"><input type="checkbox" name="a1" value="3"> <span>3. who knew about the event before it happened</span></label>
+                <label class="flex items-center gap-3 p-2 hover:bg-gray-50 dark:hover:bg-gray-800 rounded transition"><input type="checkbox" name="a1" value="4"> <span>4. the place it happened</span></label>
+                <label class="flex items-center gap-3 p-2 hover:bg-gray-50 dark:hover:bg-gray-800 rounded transition"><input type="checkbox" name="a1" value="5"> <span>5. a report from someone who saw the event</span></label>
+                <label class="flex items-center gap-3 p-2 hover:bg-gray-50 dark:hover:bg-gray-800 rounded transition"><input type="checkbox" name="a1" value="6"> <span>6. the effects of the event</span></label>
+                <label class="flex items-center gap-3 p-2 hover:bg-gray-50 dark:hover:bg-gray-800 rounded transition"><input type="checkbox" name="a1" value="7"> <span>7. a news story about the event</span></label>
+                <label class="flex items-center gap-3 p-2 hover:bg-gray-50 dark:hover:bg-gray-800 rounded transition"><input type="checkbox" name="a1" value="8"> <span>8. how many animals were killed by the event</span></label>
+                <label class="flex items-center gap-3 p-2 hover:bg-gray-50 dark:hover:bg-gray-800 rounded transition"><input type="checkbox" name="a1" value="9"> <span>9. where the event was heard or felt</span></label>
+                <label class="flex items-center gap-3 p-2 hover:bg-gray-50 dark:hover:bg-gray-800 rounded transition"><input type="checkbox" name="a1" value="10"> <span>10. possible reasons for the event</span></label>
+                <label class="flex items-center gap-3 p-2 hover:bg-gray-50 dark:hover:bg-gray-800 rounded transition"><input type="checkbox" name="a1" value="11"> <span>11. why the event remains mysterious</span></label>
+                <label class="flex items-center gap-3 p-2 hover:bg-gray-50 dark:hover:bg-gray-800 rounded transition"><input type="checkbox" name="a1" value="12"> <span>12. who found out the cause of the event</span></label>
+            </div>
+            
+            <div class="mt-8 border-t border-gray-200 dark:border-gray-700 pt-4 flex justify-between items-center">
+                <button class="btn-neon px-6 py-2 rounded-lg" onclick="checkAct1()" id="btn-check-1">Check Answers</button>
+                <div id="score-1" class="font-bold text-lg hidden"></div>
+            </div>
+        </section>
+
+        <section id="act2" class="activity-section bg-white dark:bg-darkPanel p-6 md:p-8 rounded-xl shadow-lg border border-gray-100 dark:border-gray-800">
+            <h2 class="text-2xl font-bold mb-4 text-cyan-600 dark:text-cyan-400">Activity 2: Listening Part 2</h2>
+            <p class="mb-4 text-lg">Listen again and complete the notes with numbers in the box. There are three extra numbers.</p>
+            
+            <div class="bg-gray-100 dark:bg-gray-800 p-4 rounded-lg mb-6 flex justify-center neon-outline">
+                <audio controls class="w-full max-w-md rounded">
+                    <source src="audio1.mp3" type="audio/mpeg">
+                    Your browser does not support the audio element.
+                </audio>
+            </div>
+            
+            <div class="bg-blue-50 dark:bg-blue-900/30 p-4 rounded-lg mb-6 neon-outline text-center font-mono text-lg font-bold tracking-widest text-blue-800 dark:text-blue-300">
+                30 / 60 / 65 / 80 / 100 / 185 / 280 / 1908 / 1,200 / 1927 / 2,000 / 2017
+            </div>
+
+            <div class="space-y-4 text-lg leading-relaxed" id="act2-container">
+                <div class="flex flex-wrap items-center gap-2">1. It was an explosion <input type="text" data-ans="185" class="neon-outline w-24 p-1 text-center font-bold"> times larger than a nuclear bomb.</div>
+                <div class="flex flex-wrap items-center gap-2">2. In a large area of forest, <input type="text" data-ans="80" class="neon-outline w-24 p-1 text-center font-bold"> million trees were destroyed.</div>
+                <div class="flex flex-wrap items-center gap-2">3. It was felt <input type="text" data-ans="60" class="neon-outline w-24 p-1 text-center font-bold"> kilometers away in a town.</div>
+                <div class="flex flex-wrap items-center gap-2">4. People <input type="text" data-ans="1,200" class="neon-outline w-24 p-1 text-center font-bold"> kilometers away could hear the bang.</div>
+                <div class="flex flex-wrap items-center gap-2">5. People didn’t investigate the area until <input type="text" data-ans="1927" class="neon-outline w-24 p-1 text-center font-bold">.</div>
+                <div class="flex flex-wrap items-center gap-2">6. It might have been similar to an explosion that killed the dinosaurs <input type="text" data-ans="65" class="neon-outline w-24 p-1 text-center font-bold"> million years ago.</div>
+                <div class="flex flex-wrap items-center gap-2">7. In <input type="text" data-ans="2017" class="neon-outline w-24 p-1 text-center font-bold">, researchers decided that the explosion did not create a large hole in the ground – now a lake.</div>
+                <div class="flex flex-wrap items-center gap-2">8. The lake was created <input type="text" data-ans="280" class="neon-outline w-24 p-1 text-center font-bold"> years ago.</div>
+            </div>
+
+            <div class="mt-8 border-t border-gray-200 dark:border-gray-700 pt-4 flex justify-between items-center">
+                <button class="btn-neon px-6 py-2 rounded-lg" onclick="checkAct2()" id="btn-check-2">Check Answers</button>
+                <div id="score-2" class="font-bold text-lg hidden"></div>
+            </div>
+        </section>
+
+        <section id="act3" class="activity-section bg-white dark:bg-darkPanel p-6 md:p-8 rounded-xl shadow-lg border border-gray-100 dark:border-gray-800">
+            <h2 class="text-2xl font-bold mb-4 text-cyan-600 dark:text-cyan-400">Activity 3: Reading Part 1</h2>
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-4 gap-4">
+                <p class="text-lg">Read the article quickly. Match the opinions (1–7) to Amanda (A), Kara (K), or Lisa (L).</p>
+                <div class="flex flex-col sm:flex-row gap-2 items-center">
+                    <div class="flex bg-white dark:bg-darkPanel neon-outline overflow-hidden rounded-lg items-center">
+                        <select id="trans-dir-act3" class="bg-gray-100 dark:bg-gray-800 p-2 text-sm border-r border-gray-300 dark:border-gray-600 outline-none cursor-pointer">
+                            <option value="en|es">EN ➔ ES</option>
+                            <option value="es|en">ES ➔ EN</option>
+                        </select>
+                        <input type="text" id="trans-input-act3" placeholder="Type word..." class="p-2 text-sm w-32 md:w-40 focus:outline-none dark:bg-darkPanel">
+                        <button onclick="manualTranslate('trans-input-act3', 'trans-dir-act3')" class="bg-blue-600 hover:bg-blue-700 text-white px-3 py-2 text-sm transition">Go</button>
+                    </div>
+                    <button onclick="enableTranslation()" class="bg-purple-600 hover:bg-purple-700 text-white px-4 py-2 rounded-lg text-sm shadow-md transition flex items-center gap-2">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129"></path></svg> Translate Mode
+                    </button>
+                </div>
+            </div>
+            
+            <div class="bg-gray-50 dark:bg-gray-800 p-6 rounded-lg mb-6 border-l-4 border-cyan-500 shadow-inner reading-text">
+                <h3 class="font-bold text-xl mb-2 text-center">Crop circles: who makes them and why?</h3>
+                <p class="mb-4">Crop circles – mysterious patterns that appear in fields each summer – have been puzzling people since the 1600s. After the 1970s, more and more of these odd circles were reported around the world. But so far they remain unexplained. Who or what is causing them? Do they have a natural cause? Or do people make them? Are they a message? If so, what are they trying to say to us?</p>
+                
+                <h4 class="font-bold text-blue-600 dark:text-blue-400 mt-4">AMANDA – TWO DAYS AGO</h4>
+                <p class="mb-4 text-sm md:text-base">It must have been the farmers making them all this time. I think some of them might be bored, and they go down to their fields in the middle of the night and make all these circles. It goes without saying that they get a lot of attention from the TV and newspapers, and then their farms become famous. And I’d go one step further. A lot of them may be getting a lot of extra money from tourists in the summer! It can’t be aliens. What a ridiculous idea! If aliens exist, then there are better ways to communicate with us than leaving circles in a field in the middle of nowhere!</p>
+                
+                <h4 class="font-bold text-green-600 dark:text-green-400 mt-4">KARA – YESTERDAY</h4>
+                <p class="mb-4 text-sm md:text-base">Amanda shouldn’t have said it was farmers. These crop circles have been appearing for centuries. Why would farmers damage their own crops? They must be really angry when they find out that their crops have been destroyed. And it can’t be animals or storms making them. The circles are too detailed, and there are too many of them. I think it could be aliens. They might have a completely different language from us, and we need to try and figure out what they’re saying.</p>
+                
+                <h4 class="font-bold text-purple-600 dark:text-purple-400 mt-4">LISA – FOUR HOURS AGO</h4>
+                <p class="text-sm md:text-base">There have been thousands of crop circles for centuries, and yes, they are mysterious. They can’t all have been created by the same thing. Some of them might have been caused by animals or the weather. Some of them could have been made by people – maybe students or farmers – wanting to play a joke on the rest of us. I think there could be another reason, which we don’t know about yet. For example, there might be some kind of energy under the ground – like a magnetic energy – in special places. This could be causing the plants to move or bend, and that creates the circles.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4" id="act3-container">
+                <div class="flex items-center gap-4 bg-gray-100 dark:bg-gray-800 p-3 rounded">
+                    <span class="flex-grow">1. It’s possible that aliens are making the crop circles.</span>
+                    <select data-ans="K" class="neon-outline p-2 font-bold w-16 cursor-pointer"><option value="">-</option><option value="A">A</option><option value="K">K</option><option value="L">L</option></select>
+                </div>
+                <div class="flex items-center gap-4 bg-gray-100 dark:bg-gray-800 p-3 rounded">
+                    <span class="flex-grow">2. It’s a fact that farmers are making them.</span>
+                    <select data-ans="A" class="neon-outline p-2 font-bold w-16 cursor-pointer"><option value="">-</option><option value="A">A</option><option value="K">K</option><option value="L">L</option></select>
+                </div>
+                <div class="flex items-center gap-4 bg-gray-100 dark:bg-gray-800 p-3 rounded">
+                    <span class="flex-grow">3. It’s possible that animals make them.</span>
+                    <select data-ans="L" class="neon-outline p-2 font-bold w-16 cursor-pointer"><option value="">-</option><option value="A">A</option><option value="K">K</option><option value="L">L</option></select>
+                </div>
+                <div class="flex items-center gap-4 bg-gray-100 dark:bg-gray-800 p-3 rounded">
+                    <span class="flex-grow">4. It’s not possible that the weather is making them.</span>
+                    <select data-ans="K" class="neon-outline p-2 font-bold w-16 cursor-pointer"><option value="">-</option><option value="A">A</option><option value="K">K</option><option value="L">L</option></select>
+                </div>
+                <div class="flex items-center gap-4 bg-gray-100 dark:bg-gray-800 p-3 rounded">
+                    <span class="flex-grow">5. Young people might be making them.</span>
+                    <select data-ans="L" class="neon-outline p-2 font-bold w-16 cursor-pointer"><option value="">-</option><option value="A">A</option><option value="K">K</option><option value="L">L</option></select>
+                </div>
+                <div class="flex items-center gap-4 bg-gray-100 dark:bg-gray-800 p-3 rounded">
+                    <span class="flex-grow">6. Crop circles are making people rich.</span>
+                    <select data-ans="A" class="neon-outline p-2 font-bold w-16 cursor-pointer"><option value="">-</option><option value="A">A</option><option value="K">K</option><option value="L">L</option></select>
+                </div>
+                <div class="flex items-center gap-4 bg-gray-100 dark:bg-gray-800 p-3 rounded">
+                    <span class="flex-grow">7. We don’t understand what the circles are trying to communicate yet.</span>
+                    <select data-ans="K" class="neon-outline p-2 font-bold w-16 cursor-pointer"><option value="">-</option><option value="A">A</option><option value="K">K</option><option value="L">L</option></select>
+                </div>
+            </div>
+
+            <div class="mt-8 border-t border-gray-200 dark:border-gray-700 pt-4 flex justify-between items-center">
+                <button class="btn-neon px-6 py-2 rounded-lg" onclick="checkAct3()" id="btn-check-3">Check Answers</button>
+                <div id="score-3" class="font-bold text-lg hidden"></div>
+            </div>
+        </section>
+
+        <section id="act4" class="activity-section bg-white dark:bg-darkPanel p-6 md:p-8 rounded-xl shadow-lg border border-gray-100 dark:border-gray-800">
+            <h2 class="text-2xl font-bold mb-4 text-cyan-600 dark:text-cyan-400">Activity 4: Reading Part 2</h2>
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-4 gap-4">
+                <p class="text-lg">Read the article again. Mark the sentences T (true), F (false), or DS (doesn’t say).</p>
+                <div class="flex flex-col sm:flex-row gap-2 items-center">
+                    <button onclick="toggleText('act4-text')" class="bg-gray-600 hover:bg-gray-700 text-white px-3 py-2 rounded-lg text-sm transition">Show/Hide Text</button>
+                    <div class="flex bg-white dark:bg-darkPanel neon-outline overflow-hidden rounded-lg items-center">
+                        <select id="trans-dir-act4" class="bg-gray-100 dark:bg-gray-800 p-2 text-sm border-r border-gray-300 dark:border-gray-600 outline-none cursor-pointer">
+                            <option value="en|es">EN ➔ ES</option>
+                            <option value="es|en">ES ➔ EN</option>
+                        </select>
+                        <input type="text" id="trans-input-act4" placeholder="Type word..." class="p-2 text-sm w-32 md:w-40 focus:outline-none dark:bg-darkPanel">
+                        <button onclick="manualTranslate('trans-input-act4', 'trans-dir-act4')" class="bg-blue-600 hover:bg-blue-700 text-white px-3 py-2 text-sm transition">Go</button>
+                    </div>
+                    <button onclick="enableTranslation()" class="bg-purple-600 hover:bg-purple-700 text-white px-3 py-2 rounded-lg text-sm transition hidden md:flex items-center gap-2">Translate Mode</button>
+                </div>
+            </div>
+
+            <div id="act4-text" class="hidden bg-gray-50 dark:bg-gray-800 p-6 rounded-lg mb-6 border-l-4 border-cyan-500 shadow-inner reading-text text-sm opacity-90">
+                <h3 class="font-bold text-xl mb-2 text-center">Crop circles: who makes them and why?</h3>
+                <p class="mb-4">Crop circles – mysterious patterns that appear in fields each summer – have been puzzling people since the 1600s. After the 1970s, more and more of these odd circles were reported around the world. But so far they remain unexplained. Who or what is causing them? Do they have a natural cause? Or do people make them? Are they a message? If so, what are they trying to say to us?</p>
+                
+                <h4 class="font-bold text-blue-600 dark:text-blue-400 mt-4">AMANDA – TWO DAYS AGO</h4>
+                <p class="mb-4">It must have been the farmers making them all this time. I think some of them might be bored, and they go down to their fields in the middle of the night and make all these circles. It goes without saying that they get a lot of attention from the TV and newspapers, and then their farms become famous. And I’d go one step further. A lot of them may be getting a lot of extra money from tourists in the summer! It can’t be aliens. What a ridiculous idea! If aliens exist, then there are better ways to communicate with us than leaving circles in a field in the middle of nowhere!</p>
+                
+                <h4 class="font-bold text-green-600 dark:text-green-400 mt-4">KARA – YESTERDAY</h4>
+                <p class="mb-4">Amanda shouldn’t have said it was farmers. These crop circles have been appearing for centuries. Why would farmers damage their own crops? They must be really angry when they find out that their crops have been destroyed. And it can’t be animals or storms making them. The circles are too detailed, and there are too many of them. I think it could be aliens. They might have a completely different language from us, and we need to try and figure out what they’re saying.</p>
+                
+                <h4 class="font-bold text-purple-600 dark:text-purple-400 mt-4">LISA – FOUR HOURS AGO</h4>
+                <p>There have been thousands of crop circles for centuries, and yes, they are mysterious. They can’t all have been created by the same thing. Some of them might have been caused by animals or the weather. Some of them could have been made by people – maybe students or farmers – wanting to play a joke on the rest of us. I think there could be another reason, which we don’t know about yet. For example, there might be some kind of energy under the ground – like a magnetic energy – in special places. This could be causing the plants to move or bend, and that creates the circles.</p>
+            </div>
+
+            <div class="space-y-3" id="act4-container">
+                <!-- Helper function to generate radio rows -->
+                <script>
+                    const a4Questions = [
+                        {q: "1. Crop circles are a recent phenomenon.", a: "F"},
+                        {q: "2. They have appeared all over the world.", a: "DS"},
+                        {q: "3. Amanda thinks that farmers benefit from the crop circles.", a: "T"},
+                        {q: "4. She also thinks that aliens might exist.", a: "F"},
+                        {q: "5. Kara doesn’t agree with Amanda.", a: "T"},
+                        {q: "6. She believes that we haven’t understood the crop circles yet.", a: "T"},
+                        {q: "7. People are studying the crop circles.", a: "DS"},
+                        {q: "8. Lisa thinks there is a special energy everywhere under the earth.", a: "F"}
+                    ];
+                    a4Questions.forEach((item, index) => {
+                        document.write(`
+                            <div class="flex flex-col md:flex-row md:items-center justify-between bg-gray-100 dark:bg-gray-800 p-3 rounded gap-2">
+                                <span class="flex-grow font-medium">${item.q}</span>
+                                <div class="flex gap-4 p-1 neon-outline rounded-lg bg-white dark:bg-darkPanel px-4" data-q="a4_${index}">
+                                    <label class="flex items-center gap-1 cursor-pointer"><input type="radio" name="a4_${index}" value="T" data-correct="${item.a === 'T'}"> <span class="font-bold text-green-600">T</span></label>
+                                    <label class="flex items-center gap-1 cursor-pointer"><input type="radio" name="a4_${index}" value="F" data-correct="${item.a === 'F'}"> <span class="font-bold text-red-600">F</span></label>
+                                    <label class="flex items-center gap-1 cursor-pointer"><input type="radio" name="a4_${index}" value="DS" data-correct="${item.a === 'DS'}"> <span class="font-bold text-gray-500">DS</span></label>
+                                </div>
+                            </div>
+                        `);
+                    });
+                </script>
+            </div>
+
+            <div class="mt-8 border-t border-gray-200 dark:border-gray-700 pt-4 flex justify-between items-center">
+                <button class="btn-neon px-6 py-2 rounded-lg" onclick="checkAct4()" id="btn-check-4">Check Answers</button>
+                <div id="score-4" class="font-bold text-lg hidden"></div>
+            </div>
+        </section>
+
+        <section id="act5" class="activity-section bg-white dark:bg-darkPanel p-6 md:p-8 rounded-xl shadow-lg border border-gray-100 dark:border-gray-800">
+            <h2 class="text-2xl font-bold mb-4 text-cyan-600 dark:text-cyan-400">Activity 5: Writing</h2>
+            <p class="mb-4 text-lg">Read this email from a friend. Write a reply (150–180 words). Use the questions below to help you.</p>
+            
+            <div class="flex flex-col gap-6 mb-6">
+                <div class="flex items-center justify-center bg-gray-200 dark:bg-gray-700 rounded-lg p-2 overflow-hidden h-128 md:h-[40rem] neon-outline w-full">
+                    <img src="image2.jpg" alt="Email prompt image" class="object-contain h-full w-full rounded" onerror="this.onerror=null; this.src='https://placehold.co/600x400/1e293b/00f3ff?text=Email+Prompt+Image';">
+                </div>
+                <div>
+                    <ul class="list-disc pl-5 space-y-2 bg-gray-100 dark:bg-gray-800 p-4 rounded-lg">
+                        <li>Do you think the black shape could have been the Loch Ness Monster?</li>
+                        <li>What do you think Laura might have seen?</li>
+                        <li>Should Laura have used her phone to call her parents?</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="relative w-full">
+                <textarea id="writing-area" rows="8" class="w-full neon-outline p-4 rounded-lg resize-y focus:ring-0" placeholder="Start writing your email reply here..."></textarea>
+                <div class="absolute bottom-3 right-4 text-sm font-bold text-gray-500" id="word-count">0 words</div>
+            </div>
+
+            <div class="mt-8 border-t border-gray-200 dark:border-gray-700 pt-4 flex flex-col md:flex-row justify-between items-center gap-4">
+                <button class="btn-neon px-6 py-2 rounded-lg w-full md:w-auto" onclick="checkAct5()" id="btn-check-5">Analyze Writing</button>
+                <div id="score-5" class="font-bold text-lg hidden w-full md:w-auto text-right"></div>
+            </div>
+            <div id="feedback-5" class="mt-4 p-4 rounded-lg hidden bg-blue-50 dark:bg-blue-900/30 border-l-4 border-blue-500 text-sm"></div>
+        </section>
+
+        <section id="act6" class="activity-section bg-white dark:bg-darkPanel p-6 md:p-8 rounded-xl shadow-lg border border-gray-100 dark:border-gray-800">
+            <h2 class="text-2xl font-bold mb-4 text-cyan-600 dark:text-cyan-400">Activity 6: Vocabulary Part 1</h2>
+            <p class="mb-4 text-lg">Select the correct words.</p>
+            <div class="space-y-4" id="act6-container">
+                <script>
+                    const a6Questions = [
+                        {q: "We heard a {mysterious|extraterrestrial} noise coming from under the floor.", a: "mysterious"},
+                        {q: "If something is {secret|puzzling}, that means it’s hard to understand.", a: "puzzling"},
+                        {q: "There are many things which remain {strange|unexplained} by science.", a: "unexplained"},
+                        {q: "Scientists believe that there could be {extraterrestrial|odd} life in the universe.", a: "extraterrestrial"},
+                        {q: "It’s important to keep all your internet passwords {secret|alien}.", a: "secret"}
+                    ];
+                    a6Questions.forEach((item, index) => {
+                        let parts = item.q.split(/\{|\}/);
+                        let options = parts[1].split('|');
+                        document.write(`
+                            <div class="bg-gray-100 dark:bg-gray-800 p-3 rounded text-lg flex flex-wrap items-center gap-2">
+                                ${index+1}. ${parts[0]} 
+                                <select data-ans="${item.a}" class="neon-outline p-1 font-bold text-blue-600 dark:text-blue-400 cursor-pointer bg-white dark:bg-darkPanel">
+                                    <option value="">---</option>
+                                    <option value="${options[0]}">${options[0]}</option>
+                                    <option value="${options[1]}">${options[1]}</option>
+                                </select>
+                                ${parts[2]}
+                            </div>
+                        `);
+                    });
+                </script>
+            </div>
+            <div class="mt-6 flex justify-between items-center"><button class="btn-neon px-6 py-2 rounded-lg" onclick="checkSelects('act6', 1, 'score-6', 'btn-check-6')" id="btn-check-6">Check Answers</button><div id="score-6" class="font-bold text-lg hidden"></div></div>
+        </section>
+
+        <section id="act7" class="activity-section bg-white dark:bg-darkPanel p-6 md:p-8 rounded-xl shadow-lg border border-gray-100 dark:border-gray-800">
+            <h2 class="text-2xl font-bold mb-4 text-cyan-600 dark:text-cyan-400">Activity 7: Vocabulary Part 2</h2>
+            <p class="mb-4 text-lg">Complete the conversation with the words in the list.</p>
+            <div class="flex justify-center mb-6">
+                <span class="bg-indigo-100 dark:bg-indigo-900 text-indigo-800 dark:text-indigo-200 py-2 px-6 rounded-full font-bold tracking-widest neon-outline border-indigo-400 shadow-[0_0_10px_rgba(99,102,241,0.5)]">for | on | step | crazy | saying</span>
+            </div>
+            <div class="bg-gray-50 dark:bg-gray-800 p-6 rounded-lg space-y-4 font-medium leading-loose" id="act7-container">
+                <p><span class="font-bold text-blue-500">TINA:</span> The running season is going really well for me this year.</p>
+                <p><span class="font-bold text-green-500">SAM:</span> I’m glad to hear it. You must be tired though. How do you go 1 <input type="text" data-ans="on" class="neon-outline w-20 p-1 text-center font-bold text-purple-600 dark:text-purple-400">?</p>
+                <p><span class="font-bold text-blue-500">TINA:</span> I enjoy running so much! I’m going to try and break my record in the next race. My family will go 2 <input type="text" data-ans="crazy" class="neon-outline w-24 p-1 text-center font-bold text-purple-600 dark:text-purple-400"> if I do!</p>
+                <p><span class="font-bold text-green-500">SAM:</span> You’re really going 3 <input type="text" data-ans="for" class="neon-outline w-16 p-1 text-center font-bold text-purple-600 dark:text-purple-400"> it this time!</p>
+                <p><span class="font-bold text-blue-500">TINA:</span> Yes. Everyone trains really hard, but I’m going to go one 4 <input type="text" data-ans="step" class="neon-outline w-20 p-1 text-center font-bold text-purple-600 dark:text-purple-400"> further and start running before breakfast!</p>
+                <p><span class="font-bold text-green-500">SAM:</span> Winning is very important to you, isn’t it?</p>
+                <p><span class="font-bold text-blue-500">TINA:</span> Of course. That goes without 5 <input type="text" data-ans="saying" class="neon-outline w-24 p-1 text-center font-bold text-purple-600 dark:text-purple-400">.</p>
+            </div>
+            <div class="mt-6 flex justify-between items-center"><button class="btn-neon px-6 py-2 rounded-lg" onclick="checkInputs('act7', 1, 'score-7', 'btn-check-7')" id="btn-check-7">Check Answers</button><div id="score-7" class="font-bold text-lg hidden"></div></div>
+        </section>
+
+        <section id="act8" class="activity-section bg-white dark:bg-darkPanel p-6 md:p-8 rounded-xl shadow-lg border border-gray-100 dark:border-gray-800">
+            <h2 class="text-2xl font-bold mb-4 text-cyan-600 dark:text-cyan-400">Activity 8: Vocabulary Part 3</h2>
+            <p class="mb-4 text-lg">Rewrite the sentences with a phrase with <span class="font-bold italic text-blue-500">go</span> in the correct tense. (2 points each)</p>
+            <div class="space-y-6" id="act8-container">
+                <script>
+                    const a8Questions = [
+                        {orig: "My brother’s hilarious video of our dog was immediately shared by thousands of people.", part1: "My brother’s hilarious video of our dog immediately", part2: ".", ans: "went viral"},
+                        {orig: "The price of a ticket at the museum has increased since last year.", part1: "The price of a ticket at the museum", part2: "since last year.", ans: "has gone up"},
+                        {orig: "I’m going to choose chocolate ice cream – it’s my favorite!", part1: "I’m going to", part2: "chocolate ice cream – it’s my favorite!", ans: "go for"},
+                        {orig: "Everything is happening as I want at the moment.", part1: "Everything", part2: "for me at the moment.", ans: "is going well|is going right"},
+                        {orig: "You have to do something extra if you want to be the best.", part1: "You have to", part2: "if you want to be the best.", ans: "go one step further"}
+                    ];
+                    a8Questions.forEach((item, index) => {
+                        document.write(`
+                            <div class="bg-gray-100 dark:bg-gray-800 p-4 rounded-lg shadow-sm border-l-4 border-purple-500">
+                                <p class="text-gray-600 dark:text-gray-400 text-sm mb-2">${index+1}. ${item.orig}</p>
+                                <div class="flex flex-wrap items-center gap-2 text-lg">
+                                    <span>${item.part1}</span>
+                                    <input type="text" data-ans="${item.ans}" class="neon-outline flex-grow min-w-[150px] p-1 font-bold text-center">
+                                    <span>${item.part2}</span>
+                                </div>
+                            </div>
+                        `);
+                    });
+                </script>
+            </div>
+            <div class="mt-6 flex justify-between items-center"><button class="btn-neon px-6 py-2 rounded-lg" onclick="checkInputs('act8', 2, 'score-8', 'btn-check-8')" id="btn-check-8">Check Answers</button><div id="score-8" class="font-bold text-lg hidden"></div></div>
+        </section>
+
+        <section id="act9" class="activity-section bg-white dark:bg-darkPanel p-6 md:p-8 rounded-xl shadow-lg border border-gray-100 dark:border-gray-800">
+            <h2 class="text-2xl font-bold mb-4 text-cyan-600 dark:text-cyan-400">Activity 9: Grammar Part 1</h2>
+            <p class="mb-4 text-lg">Select the correct words. (2 points each)</p>
+            <div class="space-y-4" id="act9-container">
+                <script>
+                    const a9Questions = [
+                        {q: "That {could|can’t|must} be his sister – she doesn’t look anything like him.", a: "can’t"},
+                        {q: "She {can’t|couldn’t|must} live in France because she speaks French so well.", a: "must"},
+                        {q: "I’m not sure, but I think he {could|must|can’t} be our new teacher.", a: "could"},
+                        {q: "They {must|might|can’t} be hungry. They’ve just eaten!", a: "can’t"},
+                        {q: "He {must|can’t|could} be rich because he owns three houses.", a: "must"}
+                    ];
+                    a9Questions.forEach((item, index) => {
+                        let parts = item.q.split(/\{|\}/);
+                        let options = parts[1].split('|');
+                        document.write(`
+                            <div class="bg-gray-100 dark:bg-gray-800 p-3 rounded text-lg flex flex-wrap items-center gap-2">
+                                ${index+1}. ${parts[0]} 
+                                <select data-ans="${item.a}" class="neon-outline p-1 font-bold text-blue-600 dark:text-blue-400 cursor-pointer bg-white dark:bg-darkPanel">
+                                    <option value="">---</option>
+                                    <option value="${options[0]}">${options[0]}</option>
+                                    <option value="${options[1]}">${options[1]}</option>
+                                    <option value="${options[2]}">${options[2]}</option>
+                                </select>
+                                ${parts[2]}
+                            </div>
+                        `);
+                    });
+                </script>
+            </div>
+            <div class="mt-6 flex justify-between items-center"><button class="btn-neon px-6 py-2 rounded-lg" onclick="checkSelects('act9', 2, 'score-9', 'btn-check-9')" id="btn-check-9">Check Answers</button><div id="score-9" class="font-bold text-lg hidden"></div></div>
+        </section>
+
+        <section id="act10" class="activity-section bg-white dark:bg-darkPanel p-6 md:p-8 rounded-xl shadow-lg border border-gray-100 dark:border-gray-800">
+            <h2 class="text-2xl font-bold mb-4 text-cyan-600 dark:text-cyan-400">Activity 10: Grammar Part 2</h2>
+            <p class="mb-4 text-lg">Complete the conversation with suitable modal verbs. (2 points each)</p>
+            <div class="bg-gray-50 dark:bg-gray-800 p-6 rounded-lg space-y-4 font-medium leading-loose" id="act10-container">
+                <p><span class="font-bold text-pink-500">SARA:</span> Who’s that ringing the doorbell at this time of night?</p>
+                <p><span class="font-bold text-orange-500">WILL:</span> It might be Julie – she sometimes calls at strange hours.</p>
+                <p><span class="font-bold text-pink-500">SARA:</span> No, it 1 <input type="text" data-ans="can't|cannot" class="neon-outline w-24 p-1 text-center font-bold"> be Julie. She’s visiting her mom in New York.</p>
+                <p><span class="font-bold text-orange-500">WILL:</span> Oh yes. I suppose it 2 <input type="text" data-ans="might|could" class="neon-outline w-24 p-1 text-center font-bold"> be Mark, then.</p>
+                <p><span class="font-bold text-pink-500">SARA:</span> No, it 3 <input type="text" data-ans="can't|cannot" class="neon-outline w-24 p-1 text-center font-bold"> be Mark either. He’s in the UK.</p>
+                <p><span class="font-bold text-orange-500">WILL:</span> That’s true. Oh, I know now – it 4 <input type="text" data-ans="must" class="neon-outline w-24 p-1 text-center font-bold"> be Simon! He promised he would come here tonight to play computer games.</p>
+                <p><span class="font-bold text-pink-500">SARA:</span> You 5 <input type="text" data-ans="can't|cannot|must not" class="neon-outline w-24 p-1 text-center font-bold"> be serious!</p>
+            </div>
+            <div class="mt-6 flex justify-between items-center"><button class="btn-neon px-6 py-2 rounded-lg" onclick="checkInputs('act10', 2, 'score-10', 'btn-check-10')" id="btn-check-10">Check Answers</button><div id="score-10" class="font-bold text-lg hidden"></div></div>
+        </section>
+
+        <section id="act11" class="activity-section bg-white dark:bg-darkPanel p-6 md:p-8 rounded-xl shadow-lg border border-gray-100 dark:border-gray-800">
+            <h2 class="text-2xl font-bold mb-4 text-cyan-600 dark:text-cyan-400">Activity 11: Grammar Part 3</h2>
+            <p class="mb-4 text-lg">Complete the sentences. Use <span class="font-bold">should(n’t) have</span> and the verbs in the list. (2 points each)</p>
+            <div class="flex flex-wrap justify-center gap-3 mb-6">
+                <span class="bg-emerald-100 dark:bg-emerald-900 text-emerald-800 dark:text-emerald-200 py-2 px-4 rounded-full font-bold shadow-sm border border-emerald-400">not take</span>
+                <span class="bg-emerald-100 dark:bg-emerald-900 text-emerald-800 dark:text-emerald-200 py-2 px-4 rounded-full font-bold shadow-sm border border-emerald-400">remember</span>
+                <span class="bg-emerald-100 dark:bg-emerald-900 text-emerald-800 dark:text-emerald-200 py-2 px-4 rounded-full font-bold shadow-sm border border-emerald-400">not leave</span>
+                <span class="bg-emerald-100 dark:bg-emerald-900 text-emerald-800 dark:text-emerald-200 py-2 px-4 rounded-full font-bold shadow-sm border border-emerald-400">eat</span>
+                <span class="bg-emerald-100 dark:bg-emerald-900 text-emerald-800 dark:text-emerald-200 py-2 px-4 rounded-full font-bold shadow-sm border border-emerald-400">call</span>
+            </div>
+            
+            <div class="space-y-4" id="act11-container">
+                <div class="bg-gray-100 dark:bg-gray-800 p-4 rounded-lg flex flex-col md:flex-row gap-4">
+                    <div class="w-8 h-8 rounded-full bg-blue-500 text-white flex items-center justify-center font-bold flex-shrink-0">1</div>
+                    <div class="flex-grow text-lg">
+                        <p><span class="font-bold">A</span> You weren’t expecting me to visit today, were you?</p>
+                        <p class="flex flex-wrap items-center gap-2 mt-1"><span class="font-bold">B</span> No! You <input type="text" data-ans="should have called" class="neon-outline w-48 p-1 text-center font-bold text-emerald-600 dark:text-emerald-400"> to let me know.</p>
+                    </div>
+                </div>
+                <div class="bg-gray-100 dark:bg-gray-800 p-4 rounded-lg flex flex-col md:flex-row gap-4">
+                    <div class="w-8 h-8 rounded-full bg-blue-500 text-white flex items-center justify-center font-bold flex-shrink-0">2</div>
+                    <div class="flex-grow text-lg">
+                        <p><span class="font-bold">A</span> Sammy lost his new cell phone.</p>
+                        <p class="flex flex-wrap items-center gap-2 mt-1"><span class="font-bold">B</span> He <input type="text" data-ans="shouldn't have taken|should not have taken" class="neon-outline w-56 p-1 text-center font-bold text-emerald-600 dark:text-emerald-400"> it to school with him.</p>
+                    </div>
+                </div>
+                <div class="bg-gray-100 dark:bg-gray-800 p-4 rounded-lg flex flex-col md:flex-row gap-4">
+                    <div class="w-8 h-8 rounded-full bg-blue-500 text-white flex items-center justify-center font-bold flex-shrink-0">3</div>
+                    <div class="flex-grow text-lg">
+                        <p><span class="font-bold">A</span> I’m really hungry.</p>
+                        <p class="flex flex-wrap items-center gap-2 mt-1"><span class="font-bold">B</span> You <input type="text" data-ans="should have eaten" class="neon-outline w-48 p-1 text-center font-bold text-emerald-600 dark:text-emerald-400"> more at lunch.</p>
+                    </div>
+                </div>
+                <div class="bg-gray-100 dark:bg-gray-800 p-4 rounded-lg flex flex-col md:flex-row gap-4">
+                    <div class="w-8 h-8 rounded-full bg-blue-500 text-white flex items-center justify-center font-bold flex-shrink-0">4</div>
+                    <div class="flex-grow text-lg">
+                        <p><span class="font-bold">A</span> Nobody came to my party.</p>
+                        <p class="flex flex-wrap items-center gap-2 mt-1"><span class="font-bold">B</span> You <input type="text" data-ans="should have remembered" class="neon-outline w-56 p-1 text-center font-bold text-emerald-600 dark:text-emerald-400"> to send invitations!</p>
+                    </div>
+                </div>
+                <div class="bg-gray-100 dark:bg-gray-800 p-4 rounded-lg flex flex-col md:flex-row gap-4">
+                    <div class="w-8 h-8 rounded-full bg-blue-500 text-white flex items-center justify-center font-bold flex-shrink-0">5</div>
+                    <div class="flex-grow text-lg">
+                        <p><span class="font-bold">A</span> Our cat has disappeared.</p>
+                        <p class="flex flex-wrap items-center gap-2 mt-1"><span class="font-bold">B</span> You <input type="text" data-ans="shouldn't have left|should not have left" class="neon-outline w-56 p-1 text-center font-bold text-emerald-600 dark:text-emerald-400"> the front door open.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="mt-6 flex justify-between items-center"><button class="btn-neon px-6 py-2 rounded-lg" onclick="checkInputs('act11', 2, 'score-11', 'btn-check-11')" id="btn-check-11">Check Answers</button><div id="score-11" class="font-bold text-lg hidden"></div></div>
+        </section>
+
+        <section id="results-panel" class="hidden bg-white dark:bg-darkPanel p-6 md:p-8 rounded-xl shadow-2xl border-2 border-cyan-500 relative overflow-hidden">
+            <div class="absolute top-[-50px] right-[-50px] w-40 h-40 bg-cyan-500 rounded-full blur-3xl opacity-20"></div>
+            <h2 class="text-4xl font-extrabold mb-2 text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-cyan-400 text-center">Exam Results</h2>
+            <p id="student-result-name" class="text-center text-xl text-gray-500 dark:text-gray-400 mb-8 font-medium"></p>
+            
+            <div class="flex flex-col md:flex-row justify-center items-center gap-8 mb-12">
+                <div class="relative w-48 h-48 flex items-center justify-center rounded-full bg-gray-100 dark:bg-gray-800 shadow-[inset_0_0_20px_rgba(0,243,255,0.2)] border-4 border-gray-200 dark:border-gray-700">
+                    <!-- Fake SVG Pie Chart visual -->
+                    <svg class="absolute w-full h-full transform -rotate-90" viewBox="0 0 36 36">
+                        <path class="text-gray-300 dark:text-gray-700" stroke-width="3" stroke="currentColor" fill="none" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                        <path id="pie-progress" class="text-cyan-500" stroke-dasharray="0, 100" stroke-width="3" stroke-linecap="round" stroke="currentColor" fill="none" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" style="transition: stroke-dasharray 1s ease-out;" />
+                    </svg>
+                    <div class="text-center z-10">
+                        <span id="final-score-val" class="text-5xl font-extrabold text-gray-800 dark:text-white">0</span><span class="text-2xl text-gray-500">/98</span>
+                        <div id="final-percent" class="text-sm font-bold text-cyan-600 mt-1">0%</div>
+                    </div>
+                </div>
+                <div id="overall-feedback" class="text-2xl font-bold max-w-sm text-center md:text-left leading-tight"></div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+                <div class="bg-gray-50 dark:bg-gray-800 p-6 rounded-xl border border-gray-200 dark:border-gray-700">
+                    <h3 class="text-xl font-bold mb-4 border-b border-gray-300 dark:border-gray-600 pb-2">Activity Breakdown</h3>
+                    <div id="charts-container" class="space-y-4">
+                        <!-- Charts injected here -->
+                    </div>
+                </div>
+                
+                <div class="bg-gray-50 dark:bg-gray-800 p-6 rounded-xl border border-gray-200 dark:border-gray-700">
+                    <h3 class="text-xl font-bold mb-4 border-b border-gray-300 dark:border-gray-600 pb-2 flex items-center gap-2"><svg class="w-6 h-6 text-yellow-500" fill="currentColor" viewBox="0 0 20 20"><path d="M11 3a1 1 0 10-2 0v1a1 1 0 102 0V3zM15.657 5.757a1 1 0 00-1.414-1.414l-.707.707a1 1 0 001.414 1.414l.707-.707zM18 10a1 1 0 01-1 1h-1a1 1 0 110-2h1a1 1 0 011 1zM5.05 6.464A1 1 0 106.464 5.05l-.707-.707a1 1 0 00-1.414 1.414l.707.707zM5 10a1 1 0 01-1 1H3a1 1 0 110-2h1a1 1 0 011 1zM8 16v-1h4v1a2 2 0 11-4 0zM12 14c.015-.34.208-.646.477-.859a4 4 0 10-4.954 0c.27.213.462.519.476.859h4.002z"></path></svg> Recommendations</h3>
+                    <ul id="recommendations-list" class="space-y-3 text-sm md:text-base">
+                        <!-- Recommendations injected here -->
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="text-center mt-8">
+                <button onclick="reviewActivities()" class="bg-gradient-to-r from-blue-600 to-cyan-600 hover:from-blue-700 hover:to-cyan-700 text-white font-bold py-3 px-8 rounded-full shadow-lg transform transition hover:scale-105">Review Activities</button>
+            </div>
+        </section>
+
+        <div id="nav-controls" class="flex justify-between items-center mt-8 sticky bottom-4 z-30 pointer-events-none">
+            <button id="btn-back" onclick="navigate(-1)" class="pointer-events-auto bg-gray-800 text-white px-6 py-3 rounded-full font-bold shadow-lg hover:bg-gray-700 transition transform hover:-translate-x-1 disabled:opacity-0 flex items-center gap-2"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg> Back</button>
+            <button id="btn-next" onclick="navigate(1)" class="pointer-events-auto bg-gradient-to-r from-cyan-500 to-blue-600 text-white px-8 py-3 rounded-full font-bold shadow-[0_0_15px_rgba(0,243,255,0.5)] hover:shadow-[0_0_25px_rgba(0,243,255,0.8)] transition transform hover:translate-x-1 flex items-center gap-2">Next <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg></button>
+            <button id="btn-submit" onclick="submitExam()" class="hidden pointer-events-auto bg-gradient-to-r from-green-500 to-emerald-600 text-white px-8 py-3 rounded-full font-bold shadow-[0_0_15px_rgba(34,197,94,0.5)] hover:shadow-[0_0_25px_rgba(34,197,94,0.8)] transition transform hover:scale-105 flex items-center gap-2">Submit Exam <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg></button>
+        </div>
+
+    </main>
+
+    <script>
+        // State variables
+        let currentActivity = 1;
+        const totalActivities = 11;
+        const scores = Array(totalActivities + 1).fill(null); // +1 for 1-based indexing
+        const maxScores = {1:12, 2:8, 3:7, 4:8, 5:20, 6:5, 7:5, 8:10, 9:10, 10:10, 11:10}; // Total = 105
+        
+        // Dictionary for translation
+        const dictionary = {
+            'mysterious': 'misterioso/a', 'puzzling': 'desconcertante', 'odd': 'extraño/a',
+            'unexplained': 'inexplicable', 'ridiculous': 'ridículo/a', 'century': 'siglo',
+            'figure out': 'descubrir / entender', 'magnetic': 'magnético/a', 'bend': 'doblar',
+            'crop': 'cultivo', 'alien': 'extraterrestre'
+        };
+
+        // Dark mode setup
+        const themeToggle = document.getElementById('themeToggle');
+        const html = document.documentElement;
+        if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+            html.classList.add('dark');
+        }
+        themeToggle.addEventListener('click', () => {
+            html.classList.toggle('dark');
+        });
+
+        // Navigation Logic
+        function updateUI() {
+            // Hide all, show current
+            document.querySelectorAll('.activity-section').forEach(sec => sec.classList.remove('active'));
+            const currentSec = document.getElementById(`act${currentActivity}`);
+            if(currentSec) currentSec.classList.add('active');
+
+            // Update buttons
+            document.getElementById('btn-back').disabled = currentActivity === 1;
+            
+            if (currentActivity === totalActivities) {
+                document.getElementById('btn-next').classList.add('hidden');
+                document.getElementById('btn-submit').classList.remove('hidden');
+            } else {
+                document.getElementById('btn-next').classList.remove('hidden');
+                document.getElementById('btn-submit').classList.add('hidden');
+            }
+
+            // Update Progress Bar
+            const progress = ((currentActivity - 1) / totalActivities) * 100;
+            document.getElementById('progressBar').style.width = `${progress}%`;
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function navigate(dir) {
+            // Basic validation for name/date before starting
+            if (currentActivity === 1 && dir === 1) {
+                if (!document.getElementById('studentName').value || !document.getElementById('studentDate').value) {
+                    alert("Please enter your name and select a date before proceeding."); // Minimal fallback, HTML5 required handles most
+                    document.getElementById('studentName').focus();
+                    return;
+                }
+            }
+            currentActivity += dir;
+            updateUI();
+        }
+
+        function toggleText(id) {
+            const el = document.getElementById(id);
+            el.classList.toggle('hidden');
+        }
+
+        function disableSection(id, btnId) {
+            const section = document.getElementById(id);
+            section.querySelectorAll('input, select, textarea').forEach(el => {
+                el.disabled = true;
+                el.classList.add('cursor-not-allowed', 'opacity-80');
+            });
+            const btn = document.getElementById(btnId);
+            btn.disabled = true;
+            btn.innerText = "Checked";
+        }
+
+        function showFeedback(el, isCorrect, explanation = "") {
+            el.classList.add(isCorrect ? 'correct-ans' : 'wrong-ans');
+            if (!isCorrect && explanation) {
+                const fb = document.createElement('div');
+                fb.className = 'feedback-text text-red-500 mt-1 mb-2';
+                fb.innerHTML = `✗ Expected: <span class="font-bold">${explanation}</span>`;
+                el.parentNode.insertBefore(fb, el.nextSibling);
+            }
+        }
+
+        // Act 1: Checkboxes (+1 correct, -1 wrong)
+        function checkAct1() {
+            const answers = ['1', '2', '4', '6', '9', '10', '11'];
+            let score = 0;
+            const container = document.getElementById('act1-container');
+            const checkboxes = container.querySelectorAll('input[type="checkbox"]');
+            
+            checkboxes.forEach(cb => {
+                const val = cb.value;
+                const isChecked = cb.checked;
+                const isAns = answers.includes(val);
+                
+                if (isChecked && isAns) { score += 1; cb.parentElement.classList.add('bg-green-100', 'dark:bg-green-900', 'border', 'border-green-500'); }
+                else if (isChecked && !isAns) { score -= 1; cb.parentElement.classList.add('bg-red-100', 'dark:bg-red-900', 'border', 'border-red-500'); }
+                else if (!isChecked && isAns) { cb.parentElement.classList.add('border', 'border-yellow-500', 'opacity-50'); /* Missed */ }
+            });
+            
+            // Cap at 0 minimum for section just in case, though prompt says deduct for every wrong. Let's allow negative strictly as requested, but cap section total at 0 to avoid punishing overall score too much? Prompt says "Deduct 1 point for every wrong answer". Let's stick to literal math.
+            scores[1] = score; // Can be negative based on literal instruction
+            
+            document.getElementById('score-1').innerText = `Score: ${score} / ${answers.length}`;
+            document.getElementById('score-1').classList.remove('hidden');
+            disableSection('act1', 'btn-check-1');
+        }
+
+        // Generic input checker (Act 2, 7, 8, 10, 11)
+        function checkInputs(secId, ptsPerQ, scoreId, btnId) {
+            let score = 0;
+            let max = 0;
+            const inputs = document.getElementById(`${secId}-container`).querySelectorAll('input[type="text"]');
+            
+            inputs.forEach(input => {
+                max += ptsPerQ;
+                const userAns = input.value.trim().toLowerCase();
+                // Allow multiple correct answers separated by |
+                const correctAnswers = input.getAttribute('data-ans').toLowerCase().split('|');
+                
+                let isCorrect = false;
+                for (let ans of correctAnswers) {
+                    // Remove punctuation for flexible checking
+                    let cleanUser = userAns.replace(/[.,\/#!$%\^&\*;:{}=\-_`~()]/g,"").trim();
+                    let cleanAns = ans.replace(/[.,\/#!$%\^&\*;:{}=\-_`~()]/g,"").trim();
+                    if (cleanUser === cleanAns) isCorrect = true;
+                }
+
+                if (isCorrect) {
+                    score += ptsPerQ;
+                    showFeedback(input, true);
+                } else {
+                    showFeedback(input, false, correctAnswers[0]); // Show first option as expected
+                }
+            });
+            
+            const actNum = parseInt(secId.replace('act', ''));
+            scores[actNum] = score;
+            document.getElementById(scoreId).innerText = `Score: ${score} / ${max}`;
+            document.getElementById(scoreId).classList.remove('hidden');
+            disableSection(secId, btnId);
+        }
+
+        function checkAct2() { checkInputs('act2', 1, 'score-2', 'btn-check-2'); }
+
+        // Generic select checker (Act 3, 6, 9)
+        function checkSelects(secId, ptsPerQ, scoreId, btnId, deductWrong = false) {
+            let score = 0;
+            let max = 0;
+            const selects = document.getElementById(`${secId}-container`).querySelectorAll('select');
+            
+            selects.forEach(sel => {
+                max += ptsPerQ;
+                const userAns = sel.value;
+                const correctAns = sel.getAttribute('data-ans');
+                
+                if (userAns === correctAns) {
+                    score += ptsPerQ;
+                    showFeedback(sel, true);
+                } else if (userAns !== "") {
+                    if(deductWrong) score -= ptsPerQ;
+                    showFeedback(sel, false, correctAns);
+                } else {
+                    showFeedback(sel, false, correctAns); // blank is wrong
+                }
+            });
+
+            const actNum = parseInt(secId.replace('act', ''));
+            scores[actNum] = score;
+            document.getElementById(scoreId).innerText = `Score: ${score} / ${max}`;
+            document.getElementById(scoreId).classList.remove('hidden');
+            disableSection(secId, btnId);
+        }
+
+        function checkAct3() { checkSelects('act3', 1, 'score-3', 'btn-check-3', true); } // deducts 1
+
+        // Act 4: Custom Radios
+        function checkAct4() {
+            let score = 0;
+            let max = 8;
+            const containers = document.getElementById('act4-container').querySelectorAll('div[data-q]');
+            
+            containers.forEach(container => {
+                const radios = container.querySelectorAll('input[type="radio"]');
+                let answered = false;
+                let expectedAns = "";
+                
+                radios.forEach(r => {
+                    if(r.getAttribute('data-correct') === 'true') expectedAns = r.value;
+                    if (r.checked) {
+                        answered = true;
+                        if (r.getAttribute('data-correct') === 'true') {
+                            score++;
+                            container.classList.add('border-2', 'border-green-500');
+                        } else {
+                            container.classList.add('border-2', 'border-red-500');
+                            const fb = document.createElement('span');
+                            fb.className = 'text-red-500 font-bold ml-2 text-sm';
+                            fb.innerText = `(Expected: ${expectedAns})`;
+                            container.appendChild(fb);
+                        }
+                    }
+                });
+                if(!answered) {
+                    container.classList.add('border-2', 'border-yellow-500');
+                    const fb = document.createElement('span');
+                    fb.className = 'text-yellow-600 font-bold ml-2 text-sm';
+                    fb.innerText = `(Missed. Expected: ${expectedAns})`;
+                    container.appendChild(fb);
+                }
+            });
+
+            scores[4] = score;
+            document.getElementById('score-4').innerText = `Score: ${score} / ${max}`;
+            document.getElementById('score-4').classList.remove('hidden');
+            disableSection('act4', 'btn-check-4');
+        }
+
+        // Act 5: Writing Heuristic
+        const textarea = document.getElementById('writing-area');
+        const wordCountDisplay = document.getElementById('word-count');
+        
+        textarea.addEventListener('input', function() {
+            const words = this.value.trim().split(/\s+/).filter(word => word.length > 0).length;
+            wordCountDisplay.innerText = `${words} words`;
+            wordCountDisplay.className = `absolute bottom-3 right-4 text-sm font-bold ${words >= 150 && words <= 180 ? 'text-green-500' : 'text-orange-500'}`;
+        });
+
+        function checkAct5() {
+            const text = textarea.value.trim();
+            const words = text.split(/\s+/).filter(word => word.length > 0).length;
+            let score = 20;
+            let feedback = [];
+
+            if (words === 0) { score = 0; feedback.push("- Did not write anything."); }
+            else {
+                if (words < 100) { score -= 5; feedback.push("- Too short (penalty for < 100 words)."); }
+                else if (words < 150) { score -= 2; feedback.push("- Slightly short (aim for 150-180)."); }
+                if (words > 200) { score -= 2; feedback.push("- Too long."); }
+
+                const lowerText = text.toLowerCase();
+                if (!lowerText.includes('loch ness') && !lowerText.includes('monster')) { score -= 3; feedback.push("- Did not mention the Loch Ness Monster."); }
+                if (!lowerText.includes('laura')) { score -= 2; feedback.push("- Did not mention Laura."); }
+                if (!lowerText.includes('phone') && !lowerText.includes('call')) { score -= 3; feedback.push("- Did not discuss calling parents/using a phone."); }
+                
+                // Basic grammar heuristics
+                if (!/^[A-Z]/.test(text)) { score -= 1; feedback.push("- Does not start with a capital letter."); }
+                if (!/[.!?]$/.test(text)) { score -= 1; feedback.push("- Missing ending punctuation."); }
+            }
+
+            score = Math.max(0, score);
+            scores[5] = score;
+            
+            document.getElementById('score-5').innerText = `Est. Score: ${score} / 20`;
+            document.getElementById('score-5').classList.remove('hidden');
+            
+            const fbContainer = document.getElementById('feedback-5');
+            fbContainer.innerHTML = `<span class="font-bold">Automated Feedback:</span><br>` + (feedback.length > 0 ? feedback.join('<br>') : "Good job covering the main points and meeting length requirements!");
+            fbContainer.classList.remove('hidden');
+            
+            disableSection('act5', 'btn-check-5');
+        }
+
+        function enableTranslation() {
+            const popup = document.getElementById('translator-popup');
+            let hideTimeout;
+
+            document.querySelectorAll('.reading-text').forEach(el => {
+                el.classList.add('cursor-help');
+                el.addEventListener('mouseup', function(e) {
+                    let text = window.getSelection().toString().trim().toLowerCase();
+                    // Clean punctuation
+                    text = text.replace(/[.,\/#!$%\^&\*;:{}=\-_`~()]/g,"");
+                    
+                    if (text && text.length > 0 && text.split(' ').length <= 3) {
+                        clearTimeout(hideTimeout);
+                        let meaning = dictionary[text];
+                        
+                        document.getElementById('trans-word').innerText = text;
+                        if (meaning) {
+                            document.getElementById('trans-meaning').innerText = meaning;
+                        } else {
+                            // Fallback mock online translation link
+                            document.getElementById('trans-meaning').innerHTML = `<a href="https://translate.google.com/?sl=en&tl=es&text=${encodeURIComponent(text)}" target="_blank" class="text-cyan-500 underline">Search online ↗</a>`;
+                        }
+
+                        // Position logic
+                        const rect = window.getSelection().getRangeAt(0).getBoundingClientRect();
+                        popup.style.display = 'block';
+                        popup.style.left = `${rect.left + window.scrollX}px`;
+                        popup.style.top = `${rect.bottom + window.scrollY + 5}px`;
+                        
+                        hideTimeout = setTimeout(() => { popup.style.display = 'none'; }, 5000);
+                    }
+                });
+            });
+            alert("Translate Mode ON. Highlight a word in the text to see its meaning (or a link to translate).");
+        }
+
+        // Hide popup on click outside
+        document.addEventListener('mousedown', (e) => {
+            if(!document.getElementById('translator-popup').contains(e.target)) {
+                document.getElementById('translator-popup').style.display = 'none';
+            }
+        });
+
+        function manualTranslate(inputId, dirId) {
+            const input = document.getElementById(inputId);
+            const dir = document.getElementById(dirId).value.split('|');
+            const word = input.value.trim();
+            if (word) {
+                // Open google translate in new tab
+                window.open(`https://translate.google.com/?sl=${dir[0]}&tl=${dir[1]}&text=${encodeURIComponent(word)}&op=translate`, '_blank');
+            }
+        }
+
+        function submitExam() {
+            // Auto-check any unchecked activities
+            for(let i=1; i<=totalActivities; i++) {
+                if(scores[i] === null) {
+                    const btn = document.getElementById(`btn-check-${i}`);
+                    if(btn && !btn.disabled) btn.click();
+                }
+            }
+
+            document.getElementById('nav-controls').classList.add('hidden');
+            document.querySelectorAll('.activity-section').forEach(sec => sec.classList.remove('active'));
+            
+            const resultsPanel = document.getElementById('results-panel');
+            resultsPanel.classList.remove('hidden');
+            
+            const name = document.getElementById('studentName').value || 'Student';
+            const date = document.getElementById('studentDate').value || 'Unknown Date';
+            document.getElementById('student-result-name').innerText = `${name} • ${date}`;
+
+            // Calculate total
+            let totalEarned = 0;
+            let maxTotal = 0;
+            for(let i=1; i<=totalActivities; i++) {
+                totalEarned += (scores[i] || 0);
+                maxTotal += maxScores[i];
+            }
+            
+            // Allow negative totals to be 0
+            totalEarned = Math.max(0, totalEarned);
+            
+            const percent = Math.round((totalEarned / maxTotal) * 100);
+            
+            // Animate Score
+            let currentDisplay = 0;
+            const scoreInt = setInterval(() => {
+                if(currentDisplay >= totalEarned) { clearInterval(scoreInt); document.getElementById('final-score-val').innerText = totalEarned; }
+                else { currentDisplay++; document.getElementById('final-score-val').innerText = currentDisplay; }
+            }, 20);
+
+            document.getElementById('final-percent').innerText = `${percent}%`;
+            document.getElementById('pie-progress').style.strokeDasharray = `${percent}, 100`;
+
+            // Feedback logic
+            const fbEl = document.getElementById('overall-feedback');
+            if(percent >= 90) { fbEl.innerText = "Excellent work! You have a solid grasp of this unit."; fbEl.className = "text-2xl font-bold max-w-sm text-green-500 leading-tight"; }
+            else if(percent >= 70) { fbEl.innerText = "Good job! A few areas need review, but overall strong performance."; fbEl.className = "text-2xl font-bold max-w-sm text-blue-500 leading-tight"; }
+            else if(percent >= 50) { fbEl.innerText = "Keep practicing. Make sure to review the vocabulary and grammar rules."; fbEl.className = "text-2xl font-bold max-w-sm text-yellow-500 leading-tight"; }
+            else { fbEl.innerText = "Please schedule a tutoring session. Significant review of Unit 4 is needed."; fbEl.className = "text-2xl font-bold max-w-sm text-red-500 leading-tight"; }
+
+            // Generate Charts
+            const chartContainer = document.getElementById('charts-container');
+            chartContainer.innerHTML = '';
+            const labels = ["Listening", "Reading", "Writing", "Vocabulary", "Grammar"];
+            const groupings = {
+                0: {earned: scores[1]+scores[2], max: maxScores[1]+maxScores[2]},
+                1: {earned: scores[3]+scores[4], max: maxScores[3]+maxScores[4]},
+                2: {earned: scores[5], max: maxScores[5]},
+                3: {earned: scores[6]+scores[7]+scores[8], max: maxScores[6]+maxScores[7]+maxScores[8]},
+                4: {earned: scores[9]+scores[10]+scores[11], max: maxScores[9]+maxScores[10]+maxScores[11]}
+            };
+
+            for(let i=0; i<5; i++) {
+                let sectionPct = Math.round((Math.max(0, groupings[i].earned) / groupings[i].max) * 100) || 0;
+                let colorClass = sectionPct >= 70 ? 'bg-green-500' : (sectionPct >= 50 ? 'bg-yellow-500' : 'bg-red-500');
+                chartContainer.innerHTML += `
+                    <div class="mb-2">
+                        <div class="flex justify-between text-sm mb-1"><span class="font-bold">${labels[i]}</span><span>${sectionPct}%</span></div>
+                        <div class="w-full bg-gray-300 dark:bg-gray-700 rounded-full h-3">
+                            <div class="${colorClass} h-3 rounded-full" style="width: ${sectionPct}%"></div>
+                        </div>
+                    </div>
+                `;
+            }
+
+            // Generate Recommendations based on lowest scores
+            const recs = [];
+            if(groupings[0].earned/groupings[0].max < 0.7) recs.push("🎧 <b>Listen actively:</b> Re-listen to Unit 4 audio tracks focusing on specific details and numbers.");
+            if(groupings[1].earned/groupings[1].max < 0.7) recs.push("📖 <b>Reading Comprehension:</b> Practice identifying author opinions and distinguishing between True/False/Doesn't Say.");
+            if(groupings[2].earned/groupings[2].max < 0.8) recs.push("✍️ <b>Writing Practice:</b> Review email structure. Ensure you answer ALL prompts and check your word count.");
+            if(scores[6]/maxScores[6] < 0.8) recs.push("🧠 <b>Vocabulary:</b> Review definitions of 'mysterious', 'puzzling', 'extraterrestrial', etc.");
+            if((scores[7]+scores[8])/(maxScores[7]+maxScores[8]) < 0.7) recs.push("🗣️ <b>Phrasal Verbs:</b> Study phrases with 'go' (go on, go viral, go for it).");
+            if((scores[9]+scores[10])/(maxScores[9]+maxScores[10]) < 0.7) recs.push("📏 <b>Grammar (Modals):</b> Review deduction modals: must, might, could, can't.");
+            if(scores[11]/maxScores[11] < 0.7) recs.push("📏 <b>Grammar (Past Advice):</b> Practice forming 'should have' and 'shouldn't have' + past participle.");
+            
+            // Pad to 8 recommendations
+            const genericRecs = [
+                "📅 <b>Consistency:</b> Review class notes for 15 minutes every day.",
+                "🗣️ <b>Speaking:</b> Try to use Unit 4 vocabulary in daily conversation.",
+                "📚 <b>Extra Reading:</b> Read short articles about mysteries to build context.",
+                "🤝 <b>Peer Study:</b> Practice the grammar dialogue exercises with a classmate."
+            ];
+            
+            while(recs.length < 8 && genericRecs.length > 0) {
+                recs.push(genericRecs.shift());
+            }
+
+            const recList = document.getElementById('recommendations-list');
+            recList.innerHTML = '';
+            recs.slice(0,8).forEach(r => {
+                recList.innerHTML += `<li class="flex gap-2 items-start"><span class="mt-1">🔹</span> <span>${r}</span></li>`;
+            });
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            document.getElementById('progressBar').style.width = '100%';
+            document.getElementById('progressBar').classList.add('bg-green-500');
+        }
+
+        function reviewActivities() {
+            document.getElementById('results-panel').classList.add('hidden');
+            // Show all sections at once for review
+            document.querySelectorAll('.activity-section').forEach(sec => sec.classList.add('active'));
+            document.getElementById('nav-controls').classList.add('hidden');
+            
+            // Add a Back to Results button at top
+            const backBtn = document.createElement('button');
+            backBtn.className = "bg-gray-800 text-white px-6 py-2 rounded-full mb-6 sticky top-24 z-50 shadow-xl border border-gray-600";
+            backBtn.innerText = "← Back to Results";
+            backBtn.onclick = () => {
+                document.querySelectorAll('.activity-section').forEach(sec => sec.classList.remove('active'));
+                document.getElementById('results-panel').classList.remove('hidden');
+                backBtn.remove();
+                window.scrollTo(0,0);
+            };
+            document.querySelector('main').insertBefore(backBtn, document.querySelector('main').firstChild);
+        }
+
+    </script>
+</body>
+</html>
